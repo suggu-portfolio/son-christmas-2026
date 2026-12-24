@@ -506,13 +506,12 @@
       position: relative;
       border-radius: 8px;
       border: 1.5px solid rgba(217, 172, 67, 0.65);
-      background: radial-gradient(circle at 50% 25%, #1e4268 0%, #10253f 60%, #091526 100%);
-      padding: 20px 18px 18px;
+      background: #0f2540;
+      padding: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      text-align: center;
+      justify-content: center;
       overflow: hidden;
     }
 
@@ -564,22 +563,31 @@
 
     .santa-video-wrap {
       width: 100%;
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 0;
-      margin: 6px 0 10px;
+      height: 100%;
+      position: relative;
     }
 
     .santa-video-wrap video {
+      display: block;
       width: 100%;
-      max-height: calc(100vh - 255px);
-      border-radius: 8px;
-      border: 1.5px solid rgba(246, 213, 101, 0.55);
-      background: #000;
-      object-fit: contain;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      height: 100%;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    #santa-back-btn {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 8;
+      background: rgba(20, 11, 8, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    #santa-back-btn:hover {
+      transform: translateX(-50%) scale(1.04);
     }
 
     /* Cream & Gold Filigree Frame around Exact Card */
