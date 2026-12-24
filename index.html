@@ -562,25 +562,24 @@
       margin-top: 3px;
     }
 
-    .santa-character-wrap {
-      width: min(220px, 60%);
-      animation: santaBounce 2.2s ease-in-out infinite;
-      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+    .santa-video-wrap {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      margin: 6px 0 10px;
     }
 
-    .santa-wave-arm {
-      transform-origin: 54px 118px;
-      animation: santaWave 1.1s ease-in-out infinite alternate;
-    }
-
-    @keyframes santaBounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-
-    @keyframes santaWave {
-      0% { transform: rotate(-10deg); }
-      100% { transform: rotate(18deg); }
+    .santa-video-wrap video {
+      width: 100%;
+      max-height: calc(100vh - 255px);
+      border-radius: 8px;
+      border: 1.5px solid rgba(246, 213, 101, 0.55);
+      background: #000;
+      object-fit: contain;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
     }
 
     /* Cream & Gold Filigree Frame around Exact Card */
@@ -1073,55 +1072,8 @@
           </div>
 
           <div class="santa-slide-inner">
-            <div class="santa-speech">
-              <div class="ho">Ho! Ho! Ho!</div>
-              <div class="mc">Merry Christmas!</div>
-            </div>
-
-            <div class="santa-character-wrap">
-              <svg viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
-                <!-- Snowy Ground -->
-                <ellipse cx="100" cy="196" rx="86" ry="14" fill="#eef6ff" opacity="0.92"/>
-                <!-- Waving Left Arm -->
-                <g class="santa-wave-arm">
-                  <path d="M58,116 C32,102 22,82 28,68" stroke="#c91e2c" stroke-width="20" stroke-linecap="round" fill="none"/>
-                  <circle cx="28" cy="66" r="10" fill="#ffffff"/>
-                  <circle cx="28" cy="58" r="8" fill="#ffd9b3"/>
-                </g>
-                <!-- Right Arm holding Gift -->
-                <path d="M142,116 C162,124 168,140 156,148" stroke="#c91e2c" stroke-width="20" stroke-linecap="round" fill="none"/>
-                <circle cx="156" cy="148" r="10" fill="#ffffff"/>
-                <!-- Boots -->
-                <ellipse cx="78" cy="186" rx="16" ry="10" fill="#222"/>
-                <ellipse cx="122" cy="186" rx="16" ry="10" fill="#222"/>
-                <!-- Santa Coat Body -->
-                <path d="M54,114 C50,155 56,180 100,180 C144,180 150,155 146,114 C142,96 125,88 100,88 C75,88 58,96 54,114 Z" fill="#c91e2c"/>
-                <!-- Coat Fur Trim & Belt -->
-                <rect x="52" y="168" width="96" height="14" rx="7" fill="#ffffff"/>
-                <rect x="53" y="136" width="94" height="14" rx="4" fill="#1e1e1e"/>
-                <rect x="88" y="133" width="24" height="20" rx="4" fill="none" stroke="#f6d565" stroke-width="4.5"/>
-                <!-- Gold Gift Box in Hand -->
-                <rect x="138" y="134" width="34" height="32" rx="4" fill="#e8c15a" stroke="#fff4b8" stroke-width="1.5"/>
-                <rect x="152" y="134" width="6" height="32" fill="#b81d2a"/>
-                <rect x="138" y="147" width="34" height="6" fill="#b81d2a"/>
-                <!-- Head -->
-                <circle cx="100" cy="68" r="28" fill="#ffd9b3"/>
-                <!-- Rosy Cheeks & Eyes -->
-                <circle cx="85" cy="70" r="5" fill="#ff9aa2" opacity="0.7"/>
-                <circle cx="115" cy="70" r="5" fill="#ff9aa2" opacity="0.7"/>
-                <circle cx="90" cy="62" r="3.2" fill="#2b1d14"/>
-                <circle cx="110" cy="62" r="3.2" fill="#2b1d14"/>
-                <circle cx="100" cy="69" r="4" fill="#e86f68"/>
-                <!-- Fluffy Beard & Mustache -->
-                <path d="M72,72 C70,104 84,122 100,122 C116,122 130,104 128,72 C120,82 110,84 100,84 C90,84 80,82 72,72 Z" fill="#ffffff"/>
-                <ellipse cx="90" cy="76" rx="11" ry="5.5" fill="#ffffff"/>
-                <ellipse cx="110" cy="76" rx="11" ry="5.5" fill="#ffffff"/>
-                <ellipse cx="100" cy="83" rx="6" ry="4" fill="#b81d2a"/>
-                <!-- Santa Hat -->
-                <path d="M70,52 C74,24 96,12 126,18 C136,20 144,32 146,44 L132,48 C126,38 112,34 100,38 C86,42 78,48 70,52 Z" fill="#c91e2c"/>
-                <rect x="68" y="45" width="64" height="14" rx="7" fill="#ffffff"/>
-                <circle cx="146" cy="46" r="8" fill="#ffffff"/>
-              </svg>
+            <div class="santa-video-wrap">
+              <video id="santa-video" src="santa.mp4" playsinline controls preload="metadata"></video>
             </div>
 
             <button class="flip-hint-btn" id="santa-back-btn" type="button">↻ Back to Photo</button>
@@ -1469,18 +1421,8 @@
       updateMusicUI();
     });
 
-    function speakHoHoHo() {
-      try {
-        if ('speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance('Ho! Ho! Ho! Merry Christmas!');
-          utter.pitch = 0.78;
-          utter.rate = 0.88;
-          utter.volume = 0.95;
-          window.speechSynthesis.speak(utter);
-        }
-      } catch {}
-    }
+    const santaVideo = document.getElementById('santa-video');
+    let resumeMusicAfterSanta = false;
 
     function showSantaSlide() {
       flipPerspective.classList.add('santa-active');
@@ -1488,13 +1430,25 @@
       flipLabel.textContent = 'Photo';
       flySanta();
       FX.confetti(110);
-      speakHoHoHo();
-      showToast('Ho Ho Ho! Merry Christmas! 🎅✨');
+      resumeMusicAfterSanta = ChimePlayer.isPlaying();
+      if (resumeMusicAfterSanta) {
+        document.getElementById('bg-music').pause();
+      }
+      santaVideo.currentTime = 0;
+      const vp = santaVideo.play();
+      if (vp && typeof vp.catch === 'function') vp.catch(() => {});
+      showToast('A Magical Message From Santa! 🎅✨');
     }
 
     function hideSantaSlide() {
       flipPerspective.classList.remove('santa-active');
       santaBtn.classList.remove('active');
+      santaVideo.pause();
+      if (resumeMusicAfterSanta) {
+        resumeMusicAfterSanta = false;
+        ChimePlayer.start();
+        updateMusicUI();
+      }
     }
 
     function toggleFlip() {
